@@ -36,7 +36,10 @@ I think that If we can spec a good OTS battery it would make the most scenes to 
      - Vin → 3.3V Power Bus
      - All power buses must have capacitor banks, fusing, zener protection and status lights
      - ESC Power Bus → This power bus must me separated from the other components. It will need to be able to disconnect via mosftes witch will be used in connection with the kill switch board for an emergency shutoff
-
+     - Must have a plugin for the ESC boards and provide power to them. Also must rout PWM and Dshot to the hardware board. 
+     - Routes wires from leak detection sensor to Hardware board
+     - Have Backup power connection ports on all busses (must be able to plug in jetson, ethernt switch, and other hardware external to the stack)
+    - Need bench testing power in port for when we are not using the batires. 
 
 
 
