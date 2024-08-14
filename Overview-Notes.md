@@ -41,6 +41,17 @@ I think that If we can spec a good OTS battery it would make the most scenes to 
      - Have Backup power connection ports on all busses (must be able to plug in jetson, ethernt switch, and other hardware external to the stack)
     - Need bench testing power in port for when we are not using the batires. 
 
+- *ESC Board* → This behaves as a carrier board for the 4 in 1 ESC module. This must be a plug-able module that plugs into the bottom of the backplane and connects to its power bus. Must also route signal wires to the hardware board. It would be cool to make it so this module has an RP2040 on it, but since there are two esc boards, this may add extra complexity for not good reason. I think that this would make the software architecture much more difficult and and we would be required to write a custom prototypical instead of using micro ros.
+
+
+- *Hardware Board* → 
+- *Kill Switch Sensor Board* → 
+
+
+- jetson ots
+- router ots
+- cameras and other modules
+
 
 
 
