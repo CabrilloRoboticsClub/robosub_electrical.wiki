@@ -11,15 +11,15 @@ I plan to have three separate housings excluding sensors/ cameras
 **List of sensors**
 | Sensor| Function| Interface With |
 |----------|----------|----------|
-| IMU | Navigation | - |
-| DVL | Navigation | - |
-| Hydrophone | Navigation | - |
-| Cameras | Navigation | - |
-| Pressure Sensor | Navigation | - |
-| Temperature/ Humidity | Status | - |
-| Battery Voltage | Status | - |
-| Leak Detection | Status | - |
-| ESC Dshot | Status/Navigation | - |
+| IMU | Navigation | Serial → Hardware Board |
+| DVL | Navigation | Ethernet |
+| Hydrophone | Navigation | Ethernet/ CAN |
+| Cameras | Navigation | Serial/ Ethernet |
+| Pressure Sensor | Navigation | Hardware Board |
+| Temperature/ Humidity | Status | Hardware Board |
+| Battery Voltage | Status | Hardware Board/ Backplane |
+| Leak Detection | Status | Hardware Board/ Backplane |
+| ESC Dshot | Status/Navigation | Hardware Board/ Backplane |
 
 ***List of Boards***
 
@@ -43,14 +43,27 @@ I think that If we can spec a good OTS battery it would make the most scenes to 
 
 - *ESC Board* → This behaves as a carrier board for the 4 in 1 ESC module. This must be a plug-able module that plugs into the bottom of the backplane and connects to its power bus. Must also route signal wires to the hardware board. It would be cool to make it so this module has an RP2040 on it, but since there are two esc boards, this may add extra complexity for not good reason. I think that this would make the software architecture much more difficult and and we would be required to write a custom prototypical instead of using micro ros.
 
-
-- *Hardware Board* → 
-- *Kill Switch Sensor Board* → 
+It would be nice to find an edge style connector that will allow for this to be a card style module instead of the configuration we have on the current Seahawk II
 
 
-- jetson ots
-- router ots
-- cameras and other modules
+- *Hardware Board* → This board will sit on top of the back-plane board acting as an interface for all hardware interfacing. It will either hold CM4 or something from the RP family. We want to avoid having to interface hardware with the Jetson board. 
+     - There will be an Pi that interfaces with this board that runs ros and connects over an Ethernet network. It will interface with everything on the board over UART, I2C, CAN, Dshot and SPI. It will also use GPIO pins to trigger status lights and switching ciricits
+     - There will be one or two MCUs on the board either the RP2040 and required peripherals or Pi Pico boards. These will be responsable for control of ESCs and Servos. For the battery management board, I am still trying to decide if we want to have a separate MCU or just route it on the back plane.   
+     - Switching: we need mosfet switching modules in both 12V and 5V for driving solenoids, external lights and internal cooling fans. Not sure if theses will be driven by the Pi GPIO or an RP2040.
+     - Status lights
+     - Extra ports for each protical labeled for easy debug. Add probing pins on literally everything   
+
+- *Kill Switch Sensor Board* → This needs to switch the ESC power plane off on the backplane board when triggered from outside of the electrical box. This could either be done with a light gate and some type of mechanical cam system. Or some type of magnetic read switch  
+- *Hydrphone Board* → Need to do a lot more reading and will save this one for later. Will do all the mixed signal processing
+
+***Other OTS Parts***
+
+- *jetson* →  TBD must setup simulation to see what are requirements are. Some boards do not have full do not have update Ubuntu support so may need to use docker, not sure how annoying this would be. It is not interfacing with any hardware so may not be that bad
+- *ethernet switch* → TBD would be cool to make this custom, but with limited time and people, we will probably get an OTS one
+- *cameras* → TBD looking at Zed and Explorer HD. This is dependent on what we want to do with VSLAM
+- *IMU* →  
+- *DVL*
+- *Presure 
 
 
 
