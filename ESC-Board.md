@@ -8,5 +8,11 @@ I want to change the connectors to reduce the count possibly using board to edge
 
 The other large change is the plan to add an RP2040 plus the most minimal required peripherals onto the ESC Board. This will reduce cabling and increase the response time. The Pi4/ Pi5 have 4x UART and we only need 2X / ESC board to communicate over micro ROS. For programing the the board we will either add USB or we could use a UART to serial device. 
 
+**RP2040 Design Notes**
+
+**Part Links**
+
+
 **Resources** 
 - https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
+
