@@ -10,6 +10,14 @@ The other large change is the plan to add an RP2040 plus the most minimal requir
 
 **RP2040 Design Notes**
 
+ - On p.16 of the hardware design document I am confused about fig.14. It seems like this would make a 10V node if both were plugged in at the same time
+```
+If we are not using USB, then we must provide power for Raspberry Pi Pico or Raspberry Pi Pico W. One way of doing
+this is to provide power to Raspberry Pi Pico/Raspberry Pi Pico W from our board, through Raspberry Pi Pico or Raspberry
+Pi Pico W’s pins. See Figure 15 for an illustration of this. The preferred way of implementing this is to provide a voltage
+to the VSYS pin via a Schottky diode
+```
+
 **Part Links**
 
 
