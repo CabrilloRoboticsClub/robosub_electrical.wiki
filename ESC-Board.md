@@ -37,7 +37,9 @@ design (U1, more on this later), we need to make sure that VSYS is greater than 
 ```
 
 **Part Links**
+- https://www.molex.com/en-us/products/connectors/board-to-board-connectors/extreme-power-products/extreme-lphpower
 
+This series of connector seems like a good compromise from doing a card edge connector. It is quite low profile and runs both signal and power. 127A/inch liner or 30A/ power pin 
 
 **Resources** 
 - https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
