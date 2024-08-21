@@ -42,6 +42,8 @@ design (U1, more on this later), we need to make sure that VSYS is greater than 
 This series of connector seems like a good compromise from doing a card edge connector. It is quite low profile and runs both signal and power. 127A/inch liner or 30A/ power pin 
 https://www.molex.com/en-us/products/part-detail/461142160
 
+- https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773096_SEC03_CARD_EDGE&DocType=CS&DocLang=English
+
 **Resources** 
 - https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
 - https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
