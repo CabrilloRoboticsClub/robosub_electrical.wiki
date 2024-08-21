@@ -44,4 +44,5 @@ https://www.molex.com/en-us/products/part-detail/461142160
 
 **Resources** 
 - https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
+- https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 
