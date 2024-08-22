@@ -47,14 +47,53 @@ It would be nice to find an edge style connector that will allow for this to be 
 
 
 - *Hardware Board* → This board will sit on top of the back-plane board acting as an interface for all hardware interfacing. It will either hold CM4 or something from the RP family. We want to avoid having to interface hardware with the Jetson board. 
-     - There will be an Pi that interfaces with this board that runs ros and connects over an Ethernet network. It will interface with everything on the board over UART, I2C, CAN, Dshot and SPI. It will also use GPIO pins to trigger status lights and switching ciricits
+     - There will be an Pi that interfaces with this board that runs ros and connects over an Ethernet network. It will interface with everything on the board over UART, I2C, CAN, Dshot and SPI. It will also use GPIO pins to trigger status lights and switching circuits
      - There will be one or two MCUs on the board either the RP2040 and required peripherals or Pi Pico boards. These will be responsable for control of ESCs and Servos. For the battery management board, I am still trying to decide if we want to have a separate MCU or just route it on the back plane.   
      - Switching: we need mosfet switching modules in both 12V and 5V for driving solenoids, external lights and internal cooling fans. Not sure if theses will be driven by the Pi GPIO or an RP2040.
      - Status lights
      - Extra ports for each protical labeled for easy debug. Add probing pins on literally everything   
 
-- *Kill Switch Sensor Board* → This needs to switch the ESC power plane off on the backplane board when triggered from outside of the electrical box. This could either be done with a light gate and some type of mechanical cam system. Or some type of magnetic read switch  
+```
+        TXD RXD CTS RTS     Board Pins
+uart0   14  15              8   10
+uart1   14  15              8   10
+uart2   0   1   2   3       27  28  (I2C)
+uart3   4   5   6   7       7   29
+uart4   8   9   10  11      24  21  (SPI0)
+uart5   12  13  14  15      32  33  (gpio-fan)
+```
+From Devices Listed on Pi:
+
+```
+raspi-gpio get 0-15
+GPIO 0: level=1 fsel=3 alt=4 func=TXD2 pull=NONE
+GPIO 1: level=1 fsel=3 alt=4 func=RXD2 pull=UP
+GPIO 2: level=1 fsel=4 alt=0 func=SDA1 pull=UP
+GPIO 3: level=1 fsel=4 alt=0 func=SCL1 pull=UP
+GPIO 4: level=1 fsel=3 alt=4 func=TXD3 pull=NONE
+GPIO 5: level=1 fsel=3 alt=4 func=RXD3 pull=UP
+GPIO 6: level=1 fsel=0 func=INPUT pull=UP
+GPIO 7: level=1 fsel=0 func=INPUT pull=UP
+GPIO 8: level=1 fsel=3 alt=4 func=TXD4 pull=NONE
+GPIO 9: level=1 fsel=3 alt=4 func=RXD4 pull=UP
+GPIO 10: level=0 fsel=0 func=INPUT pull=DOWN
+GPIO 11: level=0 fsel=0 func=INPUT pull=DOWN
+GPIO 12: level=1 fsel=3 alt=4 func=TXD5 pull=NONE
+GPIO 13: level=1 fsel=3 alt=4 func=RXD5 pull=UP
+GPIO 14: level=0 fsel=4 alt=0 func=TXD0 pull=NONE
+GPIO 15: level=1 fsel=4 alt=0 func=RXD0 pull=UP
+pi@raspberrypi:~$ ls /dev/ttyAMA*
+/dev/ttyAMA0  /dev/ttyAMA1  /dev/ttyAMA2  /dev/ttyAMA3  /dev/ttyAMA4
+```
+[video on how to enable uarts in ubuntu](https://www.youtube.com/watch?v=rcPYJvVVWsc)
+
+Looks like we would either need to sacrifice the spi or i2c bus for a second two uarts?
+
+- *Kill Switch Sensor Board* → This needs to switch the ESC power plane off on the backplane board when triggered from outside of the electrical box. This could either be done with a light gate and some type of mechanical cam system. Or some type of magnetic read switch. Could this jut tie the RUN pin the the RP2040 to low or does it need to cut power?
+
 - *Hydrphone Board* → Need to do a lot more reading and will save this one for later. Will do all the mixed signal processing
+
+[cool artical](https://robosub.eecs.wsu.edu/index.php/club-updates/general-updates/40-hydrophone-development)
 
 ***Other OTS Parts***
 
