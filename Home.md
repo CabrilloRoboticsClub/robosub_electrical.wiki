@@ -4,7 +4,7 @@ This Wiki is the home of all records, notes and documentation on of the electric
 
 To work on this project you must use this stack up:
 
-- KiCAD (8.99 Nightly)
+- KiCAD (8.0)
 - Git
 - GitHub
 - Visual Studio Code
