@@ -41,6 +41,8 @@ design (U1, more on this later), we need to make sure that VSYS is greater than 
 - https://www.samtec.com/rugged-power/power-systems/isolated-strips/
 - https://www.samtec.com/rugged-power/power-systems/extreme-ten60power/
 - https://www.samtec.com/rugged-power/
+- [backplane connector](https://www.samtec.com/products/ips1?technicalDetailsblock=true#technicalDetailsblock)
+- [ESC connector](https://www.samtec.com/products/ipt1)
 
 This series of connector seems like a good compromise from doing a card edge connector. It is quite low profile and runs both signal and power. 127A/inch liner or 30A/ power pin 
 https://www.molex.com/en-us/products/part-detail/461142160
