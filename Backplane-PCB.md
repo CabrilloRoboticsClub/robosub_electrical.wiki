@@ -24,6 +24,15 @@ To meet the kill switch requirements, we will have an isolated bus that provides
 
 **Part Links**
 
+- https://www.digikey.com/en/product-highlight/f/flex-power-modules/pke7000a-8000a-series-ultra-wide-dc-dc-converters
+- https://www.digikey.com/en/products/detail/murata-power-solutions-inc/UWE-5-15-Q12N-C/2345522
+- https://www.digikey.com/en/products/detail/flex-power-modules/PKE8411API/10287602
+- https://flexpowermodules.com/resources/fpm-techspec-pkj7200w , https://www.digikey.com/en/products/detail/flex-power-modules/PKJ7213WPI/16591121?s
+
 **Resources** 
+
+- https://www.microtype.io/designing-power-mosfet-circuits/
+- http://cdn-reichelt.de/documents/datenblatt/A400/SMD1N400%23DIO.pdf
+- 
 
 
