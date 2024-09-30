@@ -33,6 +33,28 @@ To meet the kill switch requirements, we will have an isolated bus that provides
 
 - https://www.microtype.io/designing-power-mosfet-circuits/
 - http://cdn-reichelt.de/documents/datenblatt/A400/SMD1N400%23DIO.pdf
-- 
+
+Notes on input:
+
+![image](https://github.com/user-attachments/assets/2994c34f-ee28-4951-87a9-619ee6bdec47)
+
+![image](https://github.com/user-attachments/assets/04feb21a-948c-4940-ac89-62808d6d4881)
+
+Need to figure out what the instance of our source is, but since everything is so tight is is hard to imaingen it is very high.
+Should add the decoupling capacitor either way though.
+
+External Decoupling Capacitors on the load
+
+![image](https://github.com/user-attachments/assets/5bfb2016-31d4-4faa-a053-8d4793fc8e44)
+
+We must add external decoupling capacitors on the load of the bricks. Make sure the ESR is in spec
+
+![image](https://github.com/user-attachments/assets/c1564d0f-401a-4cf3-806e-26ee7dfa58c2)
+
+??? I do not totaly understand how this works??
+
+See Vin --> C_out relationship table. It looks like we should design so it is good for as low as 24V and only populate what we need for 48V in.
+
+On the output it specifies capacitor banks between 0 and 3000 uF. Does this mean that we want to
 
 
