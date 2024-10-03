@@ -36,6 +36,9 @@ output to a higher or lower voltage than its input), but due to the fact we have
 design (U1, more on this later), we need to make sure that VSYS is greater than 3.5V so that U1 will operate correctly.
 ```
 
+![image](https://github.com/user-attachments/assets/2df7ec85-3ca7-4e9e-9690-5b7c1f3d61f8)
+
+
 **Part Links**
 - https://www.molex.com/en-us/products/connectors/board-to-board-connectors/extreme-power-products/extreme-lphpower
 - https://www.samtec.com/rugged-power/power-systems/isolated-strips/
@@ -52,4 +55,6 @@ https://www.molex.com/en-us/products/part-detail/461142160
 **Resources** 
 - https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
 - https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+
+
 
